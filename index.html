@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Carnet de Bord I&D — Partagez vos souvenirs</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <div class="eyebrow">Isabelle &amp; Didier · 26 juin 2027</div>
+    <h1>Carnet de Bord</h1>
+    <p class="sub">Partagez vos plus beaux souvenirs du week-end</p>
+  </div>
+
+  <!-- Formulaire d'envoi -->
+  <div class="card" id="uploadCard">
+
+    <div class="field">
+      <label for="prenom">Votre prénom</label>
+      <input type="text" id="prenom" placeholder="Ex : Marie" autocomplete="given-name">
+    </div>
+
+    <div class="field">
+      <label for="table">Votre table</label>
+      <select id="table">
+        <option value="">Sélectionnez votre table</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Photo ou vidéo</label>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept="image/*,video/*" capture="environment" hidden>
+        <div class="upload-zone-inner" id="uploadZoneInner">
+          <div class="upload-icon">📷</div>
+          <p class="upload-text">Touchez pour prendre une photo / vidéo<br>ou choisir depuis votre galerie</p>
+          <p class="upload-hint">Taille maximale : 100 Mo</p>
+        </div>
+        <div class="preview-zone hidden" id="previewZone">
+          <img id="previewImg" class="hidden" alt="Aperçu">
+          <video id="previewVideo" class="hidden" controls></video>
+          <button class="btn-remove" id="btnRemove" type="button">✕ Retirer</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="btnSend" disabled>
+      <span id="btnSendLabel">Envoyer</span>
+    </button>
+
+  </div>
+
+  <!-- Lien vers la galerie -->
+  <div class="card gallery-link-card">
+    <p class="gallery-link-text">Envie de revoir les souvenirs déjà partagés ?</p>
+    <a href="gallery.html" class="btn btn-outline btn-block">Voir la galerie 🌴</a>
+  </div>
+
+  <p class="footer-note">CARNET DE BORD I&D · Mission Paradis</p>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>

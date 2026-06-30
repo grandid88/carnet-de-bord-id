@@ -1,0 +1,130 @@
+/* ==========================================================
+   CARNET DE BORD I&D — gallery.css
+========================================================== */
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.6);
+  border: 1.5px solid rgba(61,107,79,0.2);
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.65;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.filter-chip.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--ivory-soft);
+  opacity: 1;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  background: #000;
+}
+.gallery-item img,
+.gallery-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-item .video-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.gallery-item .item-prenom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 16px 8px 6px;
+}
+
+.empty-state {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink);
+  opacity: 0.5;
+  padding: 60px 20px;
+  line-height: 1.6;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,18,14,0.95);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 16px;
+}
+.lightbox-content {
+  max-width: 100%;
+  max-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-content img,
+.lightbox-content video {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 8px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.lightbox-download {
+  width: auto;
+  padding: 12px 28px;
+}
+
+@media (min-width: 560px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}

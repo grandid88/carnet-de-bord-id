@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Modération — Carnet de Bord I&D</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- Écran PIN -->
+<div class="page" id="pinScreen">
+  <div class="header">
+    <div class="eyebrow">Espace organisateurs</div>
+    <h1>Modération</h1>
+    <p class="sub">Saisissez le code à 4 chiffres</p>
+  </div>
+  <div class="card pin-card">
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="4" class="pin-input" placeholder="••••">
+    <button class="btn btn-primary btn-block" id="btnPinValidate">Accéder</button>
+    <p class="pin-error hidden" id="pinError">Code incorrect, réessayez.</p>
+  </div>
+</div>
+
+<!-- Écran modération -->
+<div class="page hidden" id="adminScreen">
+
+  <div class="header">
+    <div class="eyebrow">Isabelle &amp; Didier · 26 juin 2027</div>
+    <h1>Modération</h1>
+    <p class="sub">Validez les souvenirs avant publication</p>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="pending">À valider <span id="countPending">0</span></button>
+    <button class="admin-tab" data-tab="approved">Publiées <span id="countApproved">0</span></button>
+    <button class="admin-tab" data-tab="rejected">Rejetées <span id="countRejected">0</span></button>
+  </div>
+
+  <div id="mediaList" class="media-grid"></div>
+  <p class="empty-state hidden" id="emptyState">Rien à afficher ici pour le moment.</p>
+
+  <button class="btn btn-outline btn-block logout-btn" id="btnLogout">Se déconnecter</button>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

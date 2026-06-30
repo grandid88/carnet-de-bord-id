@@ -1,0 +1,37 @@
+/* ==========================================================
+   CARNET DE BORD I&D — variables.css
+   Charte graphique (identique à PROJET HORIZON)
+========================================================== */
+
+:root {
+  /* Couleurs */
+  --ivory-main:   #F6EAD7;
+  --ivory-soft:   #FBF4E9;
+  --forest:       #3D6B4F;
+  --forest-dark:  #2A4A37;
+  --gold:         #C9A84C;
+  --gold-light:   #E0C77A;
+  --terracotta:   #C4704A;
+  --ink:          #2B2620;
+
+  /* Typographie */
+  --display-font: 'Cormorant Garamond', serif;
+  --script-font:  'Great Vibes', cursive;
+  --text-font:    'Segoe UI', system-ui, sans-serif;
+
+  /* Rayons / ombres */
+  --radius-soft: 18px;
+  --radius-pill: 50px;
+  --shadow-card: 0 8px 24px rgba(43, 38, 32, 0.12);
+
+  /* Tables (cohérence avec Horizon) */
+  --table-maurice:        #3D6B4F;
+  --table-tahiti:         #C9A84C;
+  --table-martinique:     #C4704A;
+  --table-guadeloupe:     #6B9080;
+  --table-seychelles:     #B08968;
+  --table-reunion:        #7A8B69;
+  --table-nouvellecaledonie: #5C7457;
+  --table-saintelucie:    #A8754A;
+  --table-mayotte:        #8E6C4E;
+}

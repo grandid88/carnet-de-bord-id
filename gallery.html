@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Galerie — Carnet de Bord I&D</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <div class="eyebrow">Isabelle &amp; Didier · 26 juin 2027</div>
+    <h1>Galerie</h1>
+    <p class="sub">Les souvenirs partagés par nos voyageurs</p>
+  </div>
+
+  <a href="index.html" class="btn btn-gold btn-block" style="margin-bottom:20px;">📷 Partager un souvenir</a>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-chip active" data-filter="all">Toutes les tables</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <p class="empty-state hidden" id="emptyState">Aucun souvenir publié pour le moment.<br>Soyez le premier à en partager un !</p>
+
+  <p class="footer-note">CARNET DE BORD I&D · Mission Paradis</p>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox hidden" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <div class="lightbox-content" id="lightboxContent"></div>
+  <a class="btn btn-gold lightbox-download" id="lightboxDownload" download>⬇ Télécharger</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>
