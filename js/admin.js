@@ -100,8 +100,8 @@ function buildMediaCard(m) {
   if (m.status === 'pending' || !m.status) {
     actionsHtml = `
       <div class="media-actions">
-        <button class="btn-approve" data-action="approve" data-id="${m.id}">✓ Valider</button>
-        <button class="btn-reject" data-action="reject" data-id="${m.id}">✕ Rejeter</button>
+        <button class="btn-approve" data-action="approved" data-id="${m.id}">✓ Valider</button>
+        <button class="btn-reject" data-action="rejected" data-id="${m.id}">✕ Rejeter</button>
       </div>`;
   } else if (m.status === 'approved') {
     actionsHtml = `
