@@ -6,9 +6,11 @@ let selectedFile = null;
 
 const tableSelect   = document.getElementById('table');
 const prenomInput    = document.getElementById('prenom');
-const fileInputCamera = document.getElementById('fileInputCamera');
+const fileInputCameraPhoto = document.getElementById('fileInputCameraPhoto');
+const fileInputCameraVideo = document.getElementById('fileInputCameraVideo');
 const fileInputGallery= document.getElementById('fileInputGallery');
-const btnCamera       = document.getElementById('btnCamera');
+const btnCameraPhoto   = document.getElementById('btnCameraPhoto');
+const btnCameraVideo   = document.getElementById('btnCameraVideo');
 const btnGallery      = document.getElementById('btnGallery');
 const uploadZoneInner= document.getElementById('uploadZoneInner');
 const previewZone    = document.getElementById('previewZone');
@@ -35,10 +37,12 @@ if (savedPrenom) prenomInput.value = savedPrenom;
 if (savedTable)  tableSelect.value = savedTable;
 
 /* --- Sélection de fichier --- */
-btnCamera.addEventListener('click', () => fileInputCamera.click());
+btnCameraPhoto.addEventListener('click', () => fileInputCameraPhoto.click());
+btnCameraVideo.addEventListener('click', () => fileInputCameraVideo.click());
 btnGallery.addEventListener('click', () => fileInputGallery.click());
 
-fileInputCamera.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+fileInputCameraPhoto.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+fileInputCameraVideo.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
 fileInputGallery.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
 
 function handleFileSelected(file) {
@@ -46,7 +50,8 @@ function handleFileSelected(file) {
 
   if (file.size > MAX_FILE_SIZE) {
     showToast("Ce fichier dépasse 100 Mo. Essayez une vidéo plus courte ou une qualité standard.", true);
-    fileInputCamera.value = '';
+    fileInputCameraPhoto.value = '';
+    fileInputCameraVideo.value = '';
     fileInputGallery.value = '';
     return;
   }
@@ -74,7 +79,8 @@ function showPreview(file) {
 
 btnRemove.addEventListener('click', () => {
   selectedFile = null;
-  fileInputCamera.value = '';
+  fileInputCameraPhoto.value = '';
+  fileInputCameraVideo.value = '';
   fileInputGallery.value = '';
   previewZone.classList.add('hidden');
   uploadZoneInner.classList.remove('hidden');
