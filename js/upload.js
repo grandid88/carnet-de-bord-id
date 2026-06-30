@@ -6,7 +6,10 @@ let selectedFile = null;
 
 const tableSelect   = document.getElementById('table');
 const prenomInput    = document.getElementById('prenom');
-const fileInput      = document.getElementById('fileInput');
+const fileInputCamera = document.getElementById('fileInputCamera');
+const fileInputGallery= document.getElementById('fileInputGallery');
+const btnCamera       = document.getElementById('btnCamera');
+const btnGallery      = document.getElementById('btnGallery');
 const uploadZoneInner= document.getElementById('uploadZoneInner');
 const previewZone    = document.getElementById('previewZone');
 const previewImg     = document.getElementById('previewImg');
@@ -32,22 +35,26 @@ if (savedPrenom) prenomInput.value = savedPrenom;
 if (savedTable)  tableSelect.value = savedTable;
 
 /* --- Sélection de fichier --- */
-uploadZoneInner.addEventListener('click', () => fileInput.click());
+btnCamera.addEventListener('click', () => fileInputCamera.click());
+btnGallery.addEventListener('click', () => fileInputGallery.click());
 
-fileInput.addEventListener('change', (e) => {
-  const file = e.target.files[0];
+fileInputCamera.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+fileInputGallery.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+
+function handleFileSelected(file) {
   if (!file) return;
 
   if (file.size > MAX_FILE_SIZE) {
     showToast("Ce fichier dépasse 100 Mo. Essayez une vidéo plus courte ou une qualité standard.", true);
-    fileInput.value = '';
+    fileInputCamera.value = '';
+    fileInputGallery.value = '';
     return;
   }
 
   selectedFile = file;
   showPreview(file);
   updateSendButton();
-});
+}
 
 function showPreview(file) {
   uploadZoneInner.classList.add('hidden');
@@ -67,7 +74,8 @@ function showPreview(file) {
 
 btnRemove.addEventListener('click', () => {
   selectedFile = null;
-  fileInput.value = '';
+  fileInputCamera.value = '';
+  fileInputGallery.value = '';
   previewZone.classList.add('hidden');
   uploadZoneInner.classList.remove('hidden');
   previewImg.src = '';

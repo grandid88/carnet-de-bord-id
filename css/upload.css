@@ -28,6 +28,14 @@
 
 .upload-icon { font-size: 40px; margin-bottom: 12px; }
 
+.upload-choice-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+.upload-choice-buttons .btn { width: 100%; font-size: 14px; padding: 13px 20px; }
+
 .upload-text {
   font-size: 14px;
   color: var(--forest-dark);
