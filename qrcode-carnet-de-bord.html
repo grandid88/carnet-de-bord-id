@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>QR Code — Carnet de Bord I&D</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap');
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #ECE3D2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    padding: 40px 20px;
+  }
+
+  #card {
+    background: #F6EAD7;
+    border: 2px solid #C9A84C;
+    border-radius: 24px;
+    padding: 40px 44px 36px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(43,38,32,0.15);
+    width: 360px;
+  }
+
+  .eyebrow {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #3D6B4F;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #2A4A37;
+    font-weight: 400;
+    margin: 0 0 4px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #2B2620;
+    opacity: 0.75;
+    margin-bottom: 22px;
+  }
+
+  #qrWrap {
+    background: #FBF4E9;
+    border-radius: 16px;
+    padding: 16px;
+    display: inline-block;
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(61,107,79,0.15);
+  }
+
+  #qrcode { line-height: 0; }
+  #qrcode canvas, #qrcode img { border-radius: 6px; display: block; }
+
+  .logo-overlay {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px; height: 52px;
+    background: #F6EAD7;
+    border: 2px solid #C9A84C;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .caption {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #3D6B4F;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-note {
+    font-family: 'Segoe UI', sans-serif;
+    margin-top: 8px;
+    font-size: 10px;
+    color: #2B2620;
+    opacity: 0.5;
+    letter-spacing: 1px;
+  }
+
+  #downloadBtn {
+    margin-top: 28px;
+    font-family: 'Segoe UI', sans-serif;
+    background: #3D6B4F;
+    color: #F6EAD7;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  #downloadBtn:hover { background: #2A4A37; }
+
+  #openTabBtn {
+    margin-top: 12px;
+    font-family: 'Segoe UI', sans-serif;
+    background: transparent;
+    color: #3D6B4F;
+    border: 1.5px solid #3D6B4F;
+    padding: 11px 24px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #openTabBtn:hover { background: rgba(61,107,79,0.08); }
+
+  #urlInputWrap {
+    margin-bottom: 24px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  #urlInputWrap label {
+    display: block;
+    font-size: 12px;
+    color: #3D6B4F;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  #urlInput {
+    width: 280px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(61,107,79,0.25);
+    font-size: 13px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #2B2620;
+  }
+</style>
+</head>
+<body>
+
+<div id="urlInputWrap">
+  <label for="urlInput">URL cible du QR code</label>
+  <input type="text" id="urlInput" value="https://grandid88.github.io/carnet-de-bord-id/">
+</div>
+
+<div id="card">
+  <div class="eyebrow">Isabelle &amp; Didier · 26 juin 2027</div>
+  <h1>Carnet de Bord</h1>
+  <div class="subtitle">Partagez vos souvenirs</div>
+
+  <div id="qrWrap">
+    <div id="qrcode"></div>
+    <div class="logo-overlay">📷</div>
+  </div>
+
+  <div class="caption">Scannez pour partager une photo</div>
+  <div class="footer-note">CARNET DE BORD I&amp;D</div>
+</div>
+
+<button id="downloadBtn">⬇ Télécharger en PNG</button>
+<button id="openTabBtn">🔗 Ouvrir l'image dans un onglet</button>
+<p class="footer-note" style="margin-top:14px;">Si le téléchargement ne se lance pas, utilisez "Ouvrir l'image" puis clic droit → Enregistrer l'image sous...</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const FOREST = '#2A4A37';
+  const IVORY  = '#FBF4E9';
+  let qr;
+
+  function renderQR(url) {
+    document.getElementById('qrcode').innerHTML = '';
+    qr = new QRCode(document.getElementById('qrcode'), {
+      text: url,
+      width: 240,
+      height: 240,
+      colorDark: FOREST,
+      colorLight: IVORY,
+      correctLevel: QRCode.CorrectLevel.H // haute correction d'erreur, supporte le logo central
+    });
+  }
+
+  renderQR(document.getElementById('urlInput').value);
+
+  document.getElementById('urlInput').addEventListener('change', (e) => {
+    renderQR(e.target.value);
+  });
+
+  function buildFinalCanvas() {
+    const cardEl = document.getElementById('card');
+    const qrCanvas = cardEl.querySelector('#qrcode canvas');
+
+    const scale = 3; // export haute résolution
+    const W = cardEl.offsetWidth * scale;
+    const H = cardEl.offsetHeight * scale;
+
+    const out = document.createElement('canvas');
+    out.width = W;
+    out.height = H;
+    const ctx = out.getContext('2d');
+
+    // Fond
+    ctx.fillStyle = '#F6EAD7';
+    roundRect(ctx, 0, 0, W, H, 24 * scale);
+    ctx.fill();
+    ctx.lineWidth = 2 * scale;
+    ctx.strokeStyle = '#C9A84C';
+    roundRect(ctx, ctx.lineWidth/2, ctx.lineWidth/2, W - ctx.lineWidth, H - ctx.lineWidth, 24 * scale);
+    ctx.stroke();
+
+    let y = 56 * scale;
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#3D6B4F';
+    ctx.font = `700 ${11*scale}px 'Segoe UI', sans-serif`;
+    ctx.fillText('I S A B E L L E   &   D I D I E R   ·   2 6   J U I N   2 0 2 7', W/2, y);
+
+    y += 48 * scale;
+    ctx.fillStyle = '#2A4A37';
+    ctx.font = `400 ${44*scale}px 'Great Vibes', cursive`;
+    ctx.fillText('Carnet de Bord', W/2, y);
+
+    y += 30 * scale;
+    ctx.fillStyle = 'rgba(43,38,32,0.75)';
+    ctx.font = `500 ${15*scale}px 'Cormorant Garamond', serif`;
+    ctx.fillText('Partagez vos souvenirs', W/2, y);
+
+    y += 30 * scale;
+    const qrSize = 240 * scale;
+    const qrX = W/2 - qrSize/2;
+    const padding = 16 * scale;
+
+    ctx.fillStyle = '#FBF4E9';
+    roundRect(ctx, qrX - padding, y, qrSize + padding*2, qrSize + padding*2, 16*scale);
+    ctx.fill();
+
+    ctx.drawImage(qrCanvas, qrX, y + padding, qrSize, qrSize);
+
+    // Logo central
+    const logoR = 26 * scale;
+    const cx = W/2, cy = y + padding + qrSize/2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, logoR, 0, Math.PI*2);
+    ctx.fillStyle = '#F6EAD7';
+    ctx.fill();
+    ctx.lineWidth = 2*scale;
+    ctx.strokeStyle = '#C9A84C';
+    ctx.stroke();
+    ctx.font = `${24*scale}px sans-serif`;
+    ctx.fillText('📷', cx, cy + 8*scale);
+
+    y = y + padding*2 + qrSize + 36*scale;
+    ctx.fillStyle = '#3D6B4F';
+    ctx.font = `600 ${13*scale}px 'Segoe UI', sans-serif`;
+    ctx.fillText('Scannez pour partager une photo', W/2, y);
+
+    y += 18*scale;
+    ctx.fillStyle = 'rgba(43,38,32,0.5)';
+    ctx.font = `${10*scale}px 'Segoe UI', sans-serif`;
+    ctx.fillText('C A R N E T   D E   B O R D   I & D', W/2, y);
+
+    return out;
+  }
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const out = buildFinalCanvas();
+    const dataUrl = out.toDataURL('image/png');
+    const link = document.createElement('a');
+    link.download = 'qrcode-carnet-de-bord.png';
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  document.getElementById('openTabBtn').addEventListener('click', () => {
+    const out = buildFinalCanvas();
+    const dataUrl = out.toDataURL('image/png');
+    const w = window.open();
+    if (w) {
+      w.document.write(`<title>QR Code — Carnet de Bord</title><body style="margin:0;background:#222;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:90%;"></body>`);
+    } else {
+      alert("Veuillez autoriser les fenêtres pop-up pour ce site, puis recliquez sur ce bouton.");
+    }
+  });
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+</script>
+</body>
+</html>

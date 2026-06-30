@@ -153,6 +153,7 @@ function showSuccessScreen() {
       <div class="success-icon">🌴✈️</div>
       <h2>Merci !</h2>
       <p>Votre souvenir a bien été envoyé.<br>Il apparaîtra dans la galerie après validation.</p>
+      <p class="success-reminder">📲 N'hésitez pas à revenir aussi souvent que vous voulez pendant la soirée !</p>
       <button class="btn btn-gold btn-block" id="btnAnother">Envoyer un autre souvenir</button>
     </div>
   `;
