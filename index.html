@@ -7,6 +7,17 @@
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/upload.css">
+<style>
+  .gallery-hint {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--forest);
+    opacity: 0.75;
+    text-align: center;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+</style>
 </head>
 <body>
 
@@ -67,6 +78,7 @@
             <button type="button" class="btn btn-primary" id="btnCameraVideo">🎥 Filmer une vidéo</button>
             <button type="button" class="btn btn-outline" id="btnGalleryPhoto">🖼️ Photo depuis la galerie</button>
             <button type="button" class="btn btn-outline" id="btnGalleryVideo">🎬 Vidéo depuis la galerie</button>
+            <p class="gallery-hint">→ Puis appuyez sur « Fichiers » pour accéder à vos photos/vidéos</p>
           </div>
         </div>
         <div class="preview-zone hidden" id="previewZone">
