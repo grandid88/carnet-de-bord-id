@@ -157,14 +157,14 @@
 <div id="card">
   <div class="eyebrow">Isabelle &amp; Didier · 26 juin 2027</div>
   <h1>Carnet de Bord</h1>
-  <div class="subtitle">Partagez vos souvenirs</div>
+  <div class="subtitle">Un joli moment ? Scannez et partagez-le !</div>
 
   <div id="qrWrap">
     <div id="qrcode"></div>
     <div class="logo-overlay">📷</div>
   </div>
 
-  <div class="caption">Scannez pour partager une photo</div>
+  <div class="caption">Revenez aussi souvent que vous voulez</div>
   <div class="footer-note">CARNET DE BORD I&amp;D</div>
 </div>
 
@@ -232,8 +232,8 @@
 
     y += 30 * scale;
     ctx.fillStyle = 'rgba(43,38,32,0.75)';
-    ctx.font = `500 ${15*scale}px 'Cormorant Garamond', serif`;
-    ctx.fillText('Partagez vos souvenirs', W/2, y);
+    ctx.font = `500 ${14.5*scale}px 'Cormorant Garamond', serif`;
+    y = wrapText(ctx, 'Un joli moment ? Scannez et partagez-le !', W/2, y, 280*scale, 19*scale);
 
     y += 30 * scale;
     const qrSize = 240 * scale;
@@ -262,7 +262,7 @@
     y = y + padding*2 + qrSize + 36*scale;
     ctx.fillStyle = '#3D6B4F';
     ctx.font = `600 ${13*scale}px 'Segoe UI', sans-serif`;
-    ctx.fillText('Scannez pour partager une photo', W/2, y);
+    ctx.fillText('Revenez aussi souvent que vous voulez', W/2, y);
 
     y += 18*scale;
     ctx.fillStyle = 'rgba(43,38,32,0.5)';
@@ -302,6 +302,25 @@
     ctx.arcTo(x, y+h, x, y, r);
     ctx.arcTo(x, y, x+w, y, r);
     ctx.closePath();
+  }
+
+  // Dessine un texte centré avec retour à la ligne automatique, retourne la position Y finale
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    let curY = y;
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line + words[i] + ' ';
+      if (ctx.measureText(testLine).width > maxWidth && line !== '') {
+        ctx.fillText(line.trim(), x, curY);
+        line = words[i] + ' ';
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, curY);
+    return curY;
   }
 </script>
 </body>

@@ -8,10 +8,12 @@ const tableSelect   = document.getElementById('table');
 const prenomInput    = document.getElementById('prenom');
 const fileInputCameraPhoto = document.getElementById('fileInputCameraPhoto');
 const fileInputCameraVideo = document.getElementById('fileInputCameraVideo');
-const fileInputGallery= document.getElementById('fileInputGallery');
+const fileInputGalleryPhoto = document.getElementById('fileInputGalleryPhoto');
+const fileInputGalleryVideo = document.getElementById('fileInputGalleryVideo');
 const btnCameraPhoto   = document.getElementById('btnCameraPhoto');
 const btnCameraVideo   = document.getElementById('btnCameraVideo');
-const btnGallery      = document.getElementById('btnGallery');
+const btnGalleryPhoto = document.getElementById('btnGalleryPhoto');
+const btnGalleryVideo = document.getElementById('btnGalleryVideo');
 const uploadZoneInner= document.getElementById('uploadZoneInner');
 const previewZone    = document.getElementById('previewZone');
 const previewImg     = document.getElementById('previewImg');
@@ -39,11 +41,13 @@ if (savedTable)  tableSelect.value = savedTable;
 /* --- Sélection de fichier --- */
 btnCameraPhoto.addEventListener('click', () => fileInputCameraPhoto.click());
 btnCameraVideo.addEventListener('click', () => fileInputCameraVideo.click());
-btnGallery.addEventListener('click', () => fileInputGallery.click());
+btnGalleryPhoto.addEventListener('click', () => fileInputGalleryPhoto.click());
+btnGalleryVideo.addEventListener('click', () => fileInputGalleryVideo.click());
 
 fileInputCameraPhoto.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
 fileInputCameraVideo.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
-fileInputGallery.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+fileInputGalleryPhoto.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+fileInputGalleryVideo.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
 
 function handleFileSelected(file) {
   if (!file) return;
@@ -52,7 +56,8 @@ function handleFileSelected(file) {
     showToast("Ce fichier dépasse 100 Mo. Essayez une vidéo plus courte ou une qualité standard.", true);
     fileInputCameraPhoto.value = '';
     fileInputCameraVideo.value = '';
-    fileInputGallery.value = '';
+    fileInputGalleryPhoto.value = '';
+    fileInputGalleryVideo.value = '';
     return;
   }
 
@@ -81,7 +86,8 @@ btnRemove.addEventListener('click', () => {
   selectedFile = null;
   fileInputCameraPhoto.value = '';
   fileInputCameraVideo.value = '';
-  fileInputGallery.value = '';
+  fileInputGalleryPhoto.value = '';
+    fileInputGalleryVideo.value = '';
   previewZone.classList.add('hidden');
   uploadZoneInner.classList.remove('hidden');
   previewImg.src = '';
