@@ -139,7 +139,7 @@ btnSend.addEventListener('click', async () => {
       type: isVideo ? 'video' : 'photo',
       url: downloadURL,
       storagePath: storagePath,
-      status: 'pending',
+      status: 'approved',
       createdAt: firebase.database.ServerValue.TIMESTAMP
     });
 
